@@ -1,0 +1,11 @@
+name: i82-labels
+on: workflow_dispatch
+jobs:
+  win:
+    runs-on: windows-latest
+    steps:
+      - run: echo win
+  mac:
+    runs-on: macos-latest
+    steps:
+      - run: echo mac

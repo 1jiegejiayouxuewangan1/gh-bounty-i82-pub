@@ -1,0 +1,8 @@
+name: i82-push
+on:
+  push:
+jobs:
+  pushjob:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo push-triggered

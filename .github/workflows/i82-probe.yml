@@ -3,20 +3,25 @@ on:
   workflow_dispatch:
     inputs:
       probe:
-        description: 'probe value'
+        description: probe value
         required: false
-        default: 'hello'
+        default: hello
 jobs:
   run-probe:
     runs-on: ubuntu-latest
     steps:
       - name: echo-input
-        run: echo "I82_PROBE input=${{ inputs.probe }} ref=${{ github.ref }} actor=${{ github.actor }}"
+        run: |
+          echo "I82_PROBE input=${{ inputs.probe }} ref=${{ github.ref }} actor=${{ github.actor }}"
       - name: write-env
-        run: echo "I82_ENV_VAR=from-env-i82" >> "$GITHUB_ENV"
+        run: |
+          echo "I82_ENV_VAR=from-env-i82" >> "$GITHUB_ENV"
       - name: read-env
-        run: echo "I82_ENV_READ=$I82_ENV_VAR"
+        run: |
+          echo "I82_ENV_READ=$I82_ENV_VAR"
       - name: write-path
-        run: echo "$PWD/i82-bin" >> "$GITHUB_PATH"
+        run: |
+          echo "$PWD/i82-bin" >> "$GITHUB_PATH"
       - name: after-path
-        run: echo "PATH has i82-bin: $(echo $PATH | grep -c i82-bin)"
+        run: |
+          echo "PATH has i82-bin: $(echo $PATH | grep -c i82-bin)"
